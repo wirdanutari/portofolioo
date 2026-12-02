@@ -6,51 +6,278 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin | Wirdan</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .admin-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .admin-section h3 {
+            margin-bottom: 18px;
+        }
+
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .admin-form input,
+        .admin-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .admin-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .admin-item {
+            border-top: 1px solid #ddd;
+            padding: 18px 0;
+        }
+
+        .admin-item form {
+            margin-top: 10px;
+        }
+
+        .delete-btn {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .admin-section .btn {
+            cursor: pointer;
+            border: none;
+        }
+
+        .admin-count {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <h2>WIRDAN<span>.</span> ADMIN</h2>
-        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
-    </nav>
+<nav class="navbar">
+    <h2>WIRDAN<span>.</span> ADMIN</h2>
+    <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+</nav>
 
-    <section class="section">
-        <p class="subtitle">PERSONAL PORTFOLIO</p>
-        <h2>Admin Dashboard</h2>
-        <p>Selamat datang di halaman pengelola portofolio.</p>
+<section class="section">
 
-        <div class="skill-list">
+    <p class="subtitle">PERSONAL PORTFOLIO</p>
+    <h2>Admin Dashboard</h2>
+    <p>Selamat datang di halaman pengelola portofolio.</p>
 
-            <div class="content-card">
-                <h3>Skills</h3>
-                <h2>{{ total_skill }}</h2>
-                <a href="{{ url_for('manage_skills') }}" class="btn">Kelola Skills</a>
-            </div>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: green; margin: 12px 0;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 
-            <div class="content-card">
-                <h3>Education</h3>
-                <h2>{{ total_education }}</h2>
-                <a href="{{ url_for('manage_education') }}" class="btn">Kelola Education</a>
-            </div>
-
-            <div class="content-card">
-                <h3>Experience</h3>
-                <h2>{{ total_experience }}</h2>
-                <a href="{{ url_for('manage_experience') }}" class="btn">Kelola Experience</a>
-            </div>
-
-            <div class="content-card">
-                <h3>Projects</h3>
-                <h2>{{ total_project }}</h2>
-                <a href="{{ url_for('manage_projects') }}" class="btn">Kelola Projects</a>
-            </div>
-
+    <!-- RINGKASAN -->
+    <div class="skill-list">
+        <div class="content-card">
+            <h3>Skills</h3>
+            <h2>{{ total_skill }}</h2>
         </div>
 
-        <br>
-        <a href="{{ url_for('admin_profile') }}" class="btn">Kelola Profil</a>
-        <a href="{{ url_for('home') }}" class="btn">Lihat Website</a>
-    </section>
+        <div class="content-card">
+            <h3>Education</h3>
+            <h2>{{ total_education }}</h2>
+        </div>
+
+        <div class="content-card">
+            <h3>Experience</h3>
+            <h2>{{ total_experience }}</h2>
+        </div>
+
+        <div class="content-card">
+            <h3>Projects</h3>
+            <h2>{{ total_project }}</h2>
+        </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="admin-section">
+        <h3>Kelola Profil</h3>
+
+        <form method="POST" class="admin-form">
+            <input type="hidden" name="action" value="update_profile">
+
+            <input type="text" name="name"
+                   placeholder="Nama lengkap"
+                   value="{{ profile.name if profile else '' }}" required>
+
+            <input type="text" name="title"
+                   placeholder="Profesi atau jabatan"
+                   value="{{ profile.title if profile else '' }}">
+
+            <textarea name="about"
+                      placeholder="Tentang diri">{{ profile.about if profile else '' }}</textarea>
+
+            <input type="email" name="email"
+                   placeholder="Email"
+                   value="{{ profile.email if profile else '' }}">
+
+            <button type="submit" class="btn">Simpan Profil</button>
+        </form>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="admin-section">
+        <h3>Kelola Skills</h3>
+
+        <form method="POST" class="admin-form">
+            <input type="hidden" name="action" value="add_skill">
+            <input type="text" name="name" placeholder="Nama skill" required>
+            <button type="submit" class="btn">Tambah Skill</button>
+        </form>
+
+        {% for skill in skills %}
+        <div class="admin-item">
+            <form method="POST" class="admin-form">
+                <input type="hidden" name="action" value="edit_skill">
+                <input type="hidden" name="id" value="{{ skill.id }}">
+                <input type="text" name="name" value="{{ skill.name }}" required>
+                <button type="submit" class="btn">Simpan Perubahan</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="delete_skill">
+                <input type="hidden" name="id" value="{{ skill.id }}">
+                <button type="submit" class="delete-btn"
+                        onclick="return confirm('Hapus skill ini?')">Hapus</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Belum ada data skill.</p>
+        {% endfor %}
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="admin-section">
+        <h3>Kelola Education</h3>
+
+        <form method="POST" class="admin-form">
+            <input type="hidden" name="action" value="add_education">
+            <input type="text" name="school" placeholder="Nama sekolah atau universitas" required>
+            <input type="text" name="major" placeholder="Jurusan">
+            <input type="text" name="year" placeholder="Tahun">
+            <button type="submit" class="btn">Tambah Pendidikan</button>
+        </form>
+
+        {% for education in educations %}
+        <div class="admin-item">
+            <form method="POST" class="admin-form">
+                <input type="hidden" name="action" value="edit_education">
+                <input type="hidden" name="id" value="{{ education.id }}">
+                <input type="text" name="school" value="{{ education.school }}" required>
+                <input type="text" name="major" value="{{ education.major or '' }}">
+                <input type="text" name="year" value="{{ education.year or '' }}">
+                <button type="submit" class="btn">Simpan Perubahan</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="delete_education">
+                <input type="hidden" name="id" value="{{ education.id }}">
+                <button type="submit" class="delete-btn"
+                        onclick="return confirm('Hapus pendidikan ini?')">Hapus</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Belum ada data pendidikan.</p>
+        {% endfor %}
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="admin-section">
+        <h3>Kelola Experience</h3>
+
+        <form method="POST" class="admin-form">
+            <input type="hidden" name="action" value="add_experience">
+            <input type="text" name="position" placeholder="Posisi pekerjaan" required>
+            <input type="text" name="company" placeholder="Nama perusahaan">
+            <textarea name="description" placeholder="Deskripsi pekerjaan"></textarea>
+            <button type="submit" class="btn">Tambah Pengalaman</button>
+        </form>
+
+        {% for experience in experiences %}
+        <div class="admin-item">
+            <form method="POST" class="admin-form">
+                <input type="hidden" name="action" value="edit_experience">
+                <input type="hidden" name="id" value="{{ experience.id }}">
+                <input type="text" name="position" value="{{ experience.position }}" required>
+                <input type="text" name="company" value="{{ experience.company or '' }}">
+                <textarea name="description">{{ experience.description or '' }}</textarea>
+                <button type="submit" class="btn">Simpan Perubahan</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="delete_experience">
+                <input type="hidden" name="id" value="{{ experience.id }}">
+                <button type="submit" class="delete-btn"
+                        onclick="return confirm('Hapus pengalaman ini?')">Hapus</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Belum ada data pengalaman.</p>
+        {% endfor %}
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="admin-section">
+        <h3>Kelola Projects</h3>
+
+        <form method="POST" class="admin-form">
+            <input type="hidden" name="action" value="add_project">
+            <input type="text" name="name" placeholder="Nama proyek" required>
+            <textarea name="description" placeholder="Deskripsi proyek"></textarea>
+            <input type="text" name="link" placeholder="Link proyek">
+            <button type="submit" class="btn">Tambah Project</button>
+        </form>
+
+        {% for project in projects %}
+        <div class="admin-item">
+            <form method="POST" class="admin-form">
+                <input type="hidden" name="action" value="edit_project">
+                <input type="hidden" name="id" value="{{ project.id }}">
+                <input type="text" name="name" value="{{ project.name }}" required>
+                <textarea name="description">{{ project.description or '' }}</textarea>
+                <input type="text" name="link" value="{{ project.link or '' }}">
+                <button type="submit" class="btn">Simpan Perubahan</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="delete_project">
+                <input type="hidden" name="id" value="{{ project.id }}">
+                <button type="submit" class="delete-btn"
+                        onclick="return confirm('Hapus proyek ini?')">Hapus</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Belum ada data proyek.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('home') }}" class="btn">Lihat Website</a>
+
+</section>
 
 </body>
 </html>

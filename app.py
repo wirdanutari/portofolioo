@@ -5,7 +5,10 @@ from functools import wraps
 
 app = Flask(__name__)
 
+# =========================
 # KONFIGURASI
+# =========================
+
 app.config["SECRET_KEY"] = "wirdan-portfolio-secret"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///portfolio.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -75,11 +78,9 @@ def login_required(function):
 
 @app.route("/")
 def home():
-    profile = Profile.query.first()
-
     return render_template(
         "index.html",
-        profile=profile,
+        profile=Profile.query.first(),
         skills=Skill.query.all(),
         education=Education.query.all(),
         experiences=Experience.query.all(),
@@ -93,7 +94,6 @@ def home():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-
     if request.method == "POST":
         username = request.form.get("username")
         password = request.form.get("password")
@@ -108,328 +108,196 @@ def login():
 
 
 # =========================
-# DASHBOARD
+# DASHBOARD + CRUD
 # =========================
 
-@app.route("/dashboard")
+@app.route("/dashboard", methods=["GET", "POST"])
 @login_required
 def dashboard():
 
+    if request.method == "POST":
+        action = request.form.get("action")
+
+        # UPDATE PROFIL
+        if action == "update_profile":
+            profile = Profile.query.first()
+            name = request.form.get("name", "").strip()
+
+            if name:
+                if profile is None:
+                    profile = Profile(name=name)
+
+                profile.name = name
+                profile.title = request.form.get("title", "").strip()
+                profile.about = request.form.get("about", "").strip()
+                profile.email = request.form.get("email", "").strip()
+
+                db.session.add(profile)
+                flash("Profil berhasil diperbarui!")
+            else:
+                flash("Nama profil tidak boleh kosong!")
+
+        # TAMBAH SKILL
+        elif action == "add_skill":
+            name = request.form.get("name", "").strip()
+
+            if name:
+                db.session.add(Skill(name=name))
+                flash("Skill berhasil ditambahkan!")
+            else:
+                flash("Nama skill tidak boleh kosong!")
+
+        # EDIT SKILL
+        elif action == "edit_skill":
+            item = db.get_or_404(Skill, int(request.form.get("id")))
+            name = request.form.get("name", "").strip()
+
+            if name:
+                item.name = name
+                flash("Skill berhasil diperbarui!")
+            else:
+                flash("Nama skill tidak boleh kosong!")
+
+        # HAPUS SKILL
+        elif action == "delete_skill":
+            item = db.get_or_404(Skill, int(request.form.get("id")))
+            db.session.delete(item)
+            flash("Skill berhasil dihapus!")
+
+        # TAMBAH PENDIDIKAN
+        elif action == "add_education":
+            school = request.form.get("school", "").strip()
+
+            if school:
+                db.session.add(Education(
+                    school=school,
+                    major=request.form.get("major", "").strip(),
+                    year=request.form.get("year", "").strip()
+                ))
+                flash("Pendidikan berhasil ditambahkan!")
+            else:
+                flash("Nama sekolah tidak boleh kosong!")
+
+        # EDIT PENDIDIKAN
+        elif action == "edit_education":
+            item = db.get_or_404(
+                Education, int(request.form.get("id"))
+            )
+            school = request.form.get("school", "").strip()
+
+            if school:
+                item.school = school
+                item.major = request.form.get("major", "").strip()
+                item.year = request.form.get("year", "").strip()
+                flash("Pendidikan berhasil diperbarui!")
+            else:
+                flash("Nama sekolah tidak boleh kosong!")
+
+        # HAPUS PENDIDIKAN
+        elif action == "delete_education":
+            item = db.get_or_404(
+                Education, int(request.form.get("id"))
+            )
+            db.session.delete(item)
+            flash("Pendidikan berhasil dihapus!")
+
+        # TAMBAH PENGALAMAN
+        elif action == "add_experience":
+            position = request.form.get("position", "").strip()
+
+            if position:
+                db.session.add(Experience(
+                    position=position,
+                    company=request.form.get("company", "").strip(),
+                    description=request.form.get("description", "").strip()
+                ))
+                flash("Pengalaman berhasil ditambahkan!")
+            else:
+                flash("Posisi tidak boleh kosong!")
+
+        # EDIT PENGALAMAN
+        elif action == "edit_experience":
+            item = db.get_or_404(
+                Experience, int(request.form.get("id"))
+            )
+            position = request.form.get("position", "").strip()
+
+            if position:
+                item.position = position
+                item.company = request.form.get("company", "").strip()
+                item.description = request.form.get(
+                    "description", ""
+                ).strip()
+                flash("Pengalaman berhasil diperbarui!")
+            else:
+                flash("Posisi tidak boleh kosong!")
+
+        # HAPUS PENGALAMAN
+        elif action == "delete_experience":
+            item = db.get_or_404(
+                Experience, int(request.form.get("id"))
+            )
+            db.session.delete(item)
+            flash("Pengalaman berhasil dihapus!")
+
+        # TAMBAH PROYEK
+        elif action == "add_project":
+            name = request.form.get("name", "").strip()
+
+            if name:
+                db.session.add(Project(
+                    name=name,
+                    description=request.form.get(
+                        "description", ""
+                    ).strip(),
+                    link=request.form.get("link", "").strip()
+                ))
+                flash("Proyek berhasil ditambahkan!")
+            else:
+                flash("Nama proyek tidak boleh kosong!")
+
+        # EDIT PROYEK
+        elif action == "edit_project":
+            item = db.get_or_404(
+                Project, int(request.form.get("id"))
+            )
+            name = request.form.get("name", "").strip()
+
+            if name:
+                item.name = name
+                item.description = request.form.get(
+                    "description", ""
+                ).strip()
+                item.link = request.form.get("link", "").strip()
+                flash("Proyek berhasil diperbarui!")
+            else:
+                flash("Nama proyek tidak boleh kosong!")
+
+        # HAPUS PROYEK
+        elif action == "delete_project":
+            item = db.get_or_404(
+                Project, int(request.form.get("id"))
+            )
+            db.session.delete(item)
+            flash("Proyek berhasil dihapus!")
+
+        db.session.commit()
+        return redirect(url_for("dashboard"))
+
+    # MENAMPILKAN SEMUA DATA LAMA
     return render_template(
         "dashboard.html",
+        profile=Profile.query.first(),
+        skills=Skill.query.all(),
+        educations=Education.query.all(),
+        experiences=Experience.query.all(),
+        projects=Project.query.all(),
         total_skill=Skill.query.count(),
         total_education=Education.query.count(),
         total_experience=Experience.query.count(),
         total_project=Project.query.count()
     )
 
-
-# =========================
-# CRUD SKILLS
-# =========================
-
-@app.route("/admin/skills", methods=["GET", "POST"])
-@login_required
-def manage_skills():
-
-    if request.method == "POST":
-        name = request.form.get("name", "").strip()
-
-        if name:
-            db.session.add(Skill(name=name))
-            db.session.commit()
-            flash("Skill berhasil ditambahkan!")
-        else:
-            flash("Nama skill tidak boleh kosong!")
-
-        return redirect(url_for("manage_skills"))
-
-    return render_template(
-        "admin/skills.html",
-        skills=Skill.query.all(),
-        edit_skill=None
-    )
-
-
-@app.route("/admin/skills/edit/<int:id>", methods=["GET", "POST"])
-@login_required
-def edit_skill(id):
-
-    skill = db.get_or_404(Skill, id)
-
-    if request.method == "POST":
-        name = request.form.get("name", "").strip()
-
-        if name:
-            skill.name = name
-            db.session.commit()
-            flash("Skill berhasil diperbarui!")
-            return redirect(url_for("manage_skills"))
-
-        flash("Nama skill tidak boleh kosong!")
-
-    return render_template(
-        "admin/skills.html",
-        skills=Skill.query.all(),
-        edit_skill=skill
-    )
-
-
-@app.route("/admin/skills/delete/<int:id>", methods=["POST"])
-@login_required
-def delete_skill(id):
-
-    skill = db.get_or_404(Skill, id)
-
-    db.session.delete(skill)
-    db.session.commit()
-
-    flash("Skill berhasil dihapus!")
-    return redirect(url_for("manage_skills"))
-
-
-# =========================
-# CRUD EDUCATION
-# =========================
-
-@app.route("/admin/education", methods=["GET", "POST"])
-@login_required
-def manage_education():
-
-    if request.method == "POST":
-        school = request.form.get("school", "").strip()
-        major = request.form.get("major", "").strip()
-        year = request.form.get("year", "").strip()
-
-        if school:
-            education = Education(
-                school=school,
-                major=major,
-                year=year
-            )
-            db.session.add(education)
-            db.session.commit()
-            flash("Pendidikan berhasil ditambahkan!")
-        else:
-            flash("Nama sekolah atau universitas tidak boleh kosong!")
-
-        return redirect(url_for("manage_education"))
-
-    return render_template(
-        "admin/education.html",
-        educations=Education.query.all(),
-        edit_education=None
-    )
-
-
-@app.route("/admin/education/edit/<int:id>", methods=["GET", "POST"])
-@login_required
-def edit_education(id):
-
-    education = db.get_or_404(Education, id)
-
-    if request.method == "POST":
-        school = request.form.get("school", "").strip()
-        major = request.form.get("major", "").strip()
-        year = request.form.get("year", "").strip()
-
-        if school:
-            education.school = school
-            education.major = major
-            education.year = year
-
-            db.session.commit()
-            flash("Pendidikan berhasil diperbarui!")
-            return redirect(url_for("manage_education"))
-
-        flash("Nama sekolah atau universitas tidak boleh kosong!")
-
-    return render_template(
-        "admin/education.html",
-        educations=Education.query.all(),
-        edit_education=education
-    )
-
-
-@app.route("/admin/education/delete/<int:id>", methods=["POST"])
-@login_required
-def delete_education(id):
-
-    education = db.get_or_404(Education, id)
-
-    db.session.delete(education)
-    db.session.commit()
-
-    flash("Data pendidikan berhasil dihapus!")
-    return redirect(url_for("manage_education"))
-
-# =========================
-# CRUD EXPERIENCE
-# =========================
-
-@app.route("/admin/experience", methods=["GET", "POST"])
-@login_required
-def manage_experience():
-
-    if request.method == "POST":
-        position = request.form.get("position", "").strip()
-        company = request.form.get("company", "").strip()
-        description = request.form.get("description", "").strip()
-
-        if position:
-            experience = Experience(
-                position=position,
-                company=company,
-                description=description
-            )
-            db.session.add(experience)
-            db.session.commit()
-            flash("Pengalaman berhasil ditambahkan!")
-        else:
-            flash("Posisi tidak boleh kosong!")
-
-        return redirect(url_for("manage_experience"))
-
-    return render_template(
-        "admin/experience.html",
-        experiences=Experience.query.all(),
-        edit_experience=None
-    )
-
-
-@app.route("/admin/experience/edit/<int:id>", methods=["GET", "POST"])
-@login_required
-def edit_experience(id):
-
-    experience = db.get_or_404(Experience, id)
-
-    if request.method == "POST":
-        position = request.form.get("position", "").strip()
-
-        if position:
-            experience.position = position
-            experience.company = request.form.get("company", "").strip()
-            experience.description = request.form.get("description", "").strip()
-
-            db.session.commit()
-            flash("Pengalaman berhasil diperbarui!")
-            return redirect(url_for("manage_experience"))
-
-        flash("Posisi tidak boleh kosong!")
-
-    return render_template(
-        "admin/experience.html",
-        experiences=Experience.query.all(),
-        edit_experience=experience
-    )
-
-
-@app.route("/admin/experience/delete/<int:id>", methods=["POST"])
-@login_required
-def delete_experience(id):
-
-    experience = db.get_or_404(Experience, id)
-
-    db.session.delete(experience)
-    db.session.commit()
-
-    flash("Pengalaman berhasil dihapus!")
-    return redirect(url_for("manage_experience"))
-
-# =========================
-# CRUD PROJECTS
-# =========================
-
-@app.route("/admin/projects", methods=["GET", "POST"])
-@login_required
-def manage_projects():
-
-    if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        description = request.form.get("description", "").strip()
-        link = request.form.get("link", "").strip()
-
-        if name:
-            project = Project(
-                name=name,
-                description=description,
-                link=link
-            )
-            db.session.add(project)
-            db.session.commit()
-            flash("Proyek berhasil ditambahkan!")
-        else:
-            flash("Nama proyek tidak boleh kosong!")
-
-        return redirect(url_for("manage_projects"))
-
-    return render_template(
-        "admin/projects.html",
-        projects=Project.query.all(),
-        edit_project=None
-    )
-
-
-@app.route("/admin/projects/edit/<int:id>", methods=["GET", "POST"])
-@login_required
-def edit_project(id):
-
-    project = db.get_or_404(Project, id)
-
-    if request.method == "POST":
-        name = request.form.get("name", "").strip()
-
-        if name:
-            project.name = name
-            project.description = request.form.get("description", "").strip()
-            project.link = request.form.get("link", "").strip()
-
-            db.session.commit()
-            flash("Proyek berhasil diperbarui!")
-            return redirect(url_for("manage_projects"))
-
-        flash("Nama proyek tidak boleh kosong!")
-
-    return render_template(
-        "admin/projects.html",
-        projects=Project.query.all(),
-        edit_project=project
-    )
-
-
-@app.route("/admin/projects/delete/<int:id>", methods=["POST"])
-@login_required
-def delete_project(id):
-
-    project = db.get_or_404(Project, id)
-
-    db.session.delete(project)
-    db.session.commit()
-
-    flash("Proyek berhasil dihapus!")
-    return redirect(url_for("manage_projects"))
-
-@app.route("/admin/profile", methods=["GET", "POST"])
-@login_required
-def admin_profile():
-    profile = Profile.query.first()
-
-    if request.method == "POST":
-        if profile is None:
-            profile = Profile()
-
-        profile.name = request.form.get("name")
-        profile.title = request.form.get("title")
-        profile.about = request.form.get("about")
-        profile.email = request.form.get("email")
-
-        db.session.add(profile)
-        db.session.commit()
-
-        flash("Profil berhasil diperbarui!", "success")
-        return redirect(url_for("admin_profile"))
-
-    return render_template("admin/profile.html", profile=profile)
 
 # =========================
 # LOGOUT
