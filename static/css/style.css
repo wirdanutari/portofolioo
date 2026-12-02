@@ -1,0 +1,523 @@
+
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #F8F4EE;
+    color: #493629;
+    line-height: 1.7;
+}
+
+/* =================================
+   2. NAVBAR
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background-color: #F8F4EE;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.navbar h2 span {
+    color: #A47C5A;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #634B39;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #B18A65;
+}
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.subtitle {
+    color: #A47C5A;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #A47C5A;
+}
+
+.hero h3 {
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #806C5A;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #80634E;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #493629;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   4. PROFILE PHOTO
+================================= */
+
+.hero-image img {
+    width: 330px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 160px 160px 15px 15px;
+    border: 8px solid #E9DED0;
+    box-shadow: 0 15px 35px rgba(73, 54, 41, 0.12);
+}
+
+/* =================================
+   5. CONTENT SECTION
+================================= */
+
+.section {
+    padding: 85px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.section > p:not(.subtitle) {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #806C5A;
+}
+
+/* =================================
+   6. CONTENT CARD
+================================= */
+
+.content-card {
+    background-color: #EEE4D8;
+    padding: 25px;
+    margin: 15px auto;
+    border-radius: 12px;
+    max-width: 700px;
+    transition: 0.3s;
+}
+
+.content-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(73, 54, 41, 0.10);
+}
+
+/* =================================
+   7. SKILLS
+================================= */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill-list .content-card {
+    min-width: 130px;
+    margin: 0;
+}
+
+/* =================================
+   8. CONTACT
+================================= */
+
+.contact {
+    background-color: #E9DED0;
+}
+
+/* =================================
+   9. LOGIN PAGE
+================================= */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background-color: #EEE4D8;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(73, 54, 41, 0.10);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    color: #806C5A;
+    margin-bottom: 20px;
+}
+
+.login-box label {
+    display: block;
+    margin: 12px 0 5px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D5C3B1;
+    border-radius: 6px;
+    background-color: #F8F4EE;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #80634E;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin: 20px 0;
+    border: none;
+    border-radius: 6px;
+    background-color: #80634E;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.login-box button:hover {
+    background-color: #493629;
+}
+
+.login-box a {
+    display: block;
+    text-align: center;
+    color: #80634E;
+    text-decoration: none;
+}
+
+.login-box .error-message {
+    color: #A33B32;
+}
+
+/* =================================
+   10. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #493629;
+    color: white;
+    font-size: 13px;
+}
+
+/* =================================
+   11. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 45px 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-image img {
+        width: 250px;
+        height: 320px;
+    }
+
+    .section {
+        padding: 55px 7%;
+    }
+
+    .login-box {
+        padding: 30px 25px;
+    }
+}
+
+/* ADMIN EXPERIENCE */
+
+.admin-page {
+    background: #f8f5ef;
+    color: #49382d;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+}
+
+.admin-page h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.admin-page h2 {
+    margin-top: 30px;
+}
+
+.admin-page a {
+    color: #9b7958;
+    text-decoration: none;
+}
+
+.admin-page input,
+.admin-page textarea {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #d8c8b6;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.admin-page textarea {
+    min-height: 100px;
+}
+
+.admin-page button {
+    background: #76583f;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.admin-page button:hover {
+    background: #59412f;
+}
+
+.admin-page hr {
+    border: 0;
+    border-top: 1px solid #dfd2c3;
+    margin: 25px 0;
+}
+
+.admin-page div {
+    background: #eee4d8;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+
+.skills-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.skill-item {
+    margin-bottom: 25px;
+}
+
+.skill-item h3 {
+    color: #49382d;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e8ded2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 65%;
+    height: 100%;
+    background: #98775a;
+    border-radius: 20px;
+}
+
+/* ANIMASI FADE IN */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ANIMASI HERO */
+.hero-text {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* EFEK TRANSISI KARTU */
+.content-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* EFEK TRANSISI TOMBOL */
+button, a {
+    transition: all 0.3s ease;
+}
+/* SCROLL REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* EFEK ZOOM FOTO PROFIL */
+.hero img {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.hero img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* BACKGROUND GRADASI */
+.hero {
+    background: linear-gradient(
+        135deg,
+        #f8f5ef,
+        #eee4d8,
+        #f5ede3
+    );
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+}
+
+/* ANIMASI GRADASI */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* TOMBOL BACK TO TOP */
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #76583f;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+#backToTop:hover {
+    background: #49382d;
+    transform: translateY(-5px);
+}

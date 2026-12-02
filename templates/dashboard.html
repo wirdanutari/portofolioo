@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | Wirdan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>WIRDAN<span>.</span> ADMIN</h2>
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+    </nav>
+
+    <section class="section">
+        <p class="subtitle">PERSONAL PORTFOLIO</p>
+        <h2>Admin Dashboard</h2>
+        <p>Selamat datang di halaman pengelola portofolio.</p>
+
+        <div class="skill-list">
+
+            <div class="content-card">
+                <h3>Skills</h3>
+                <h2>{{ total_skill }}</h2>
+                <a href="{{ url_for('manage_skills') }}" class="btn">Kelola Skills</a>
+            </div>
+
+            <div class="content-card">
+                <h3>Education</h3>
+                <h2>{{ total_education }}</h2>
+                <a href="{{ url_for('manage_education') }}" class="btn">Kelola Education</a>
+            </div>
+
+            <div class="content-card">
+                <h3>Experience</h3>
+                <h2>{{ total_experience }}</h2>
+                <a href="{{ url_for('manage_experience') }}" class="btn">Kelola Experience</a>
+            </div>
+
+            <div class="content-card">
+                <h3>Projects</h3>
+                <h2>{{ total_project }}</h2>
+                <a href="{{ url_for('manage_projects') }}" class="btn">Kelola Projects</a>
+            </div>
+
+        </div>
+
+        <br>
+        <a href="{{ url_for('admin_profile') }}" class="btn">Kelola Profil</a>
+        <a href="{{ url_for('home') }}" class="btn">Lihat Website</a>
+    </section>
+
+</body>
+</html>

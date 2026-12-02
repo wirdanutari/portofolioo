@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ profile.name if profile else 'Wirdan Utari' }} | Personal Portfolio</title>
+    <!-- CSS -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2>{{ profile.name if profile else 'WIRDAN' }}<span>.</span></h2>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+   <!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <p class="subtitle">
+            WELCOME TO MY PORTOFOLIO
+        </p>
+
+        <h1>
+            Hello, I'm <br>
+            <span>{{ profile.name if profile else 'Wirdan Utari' }}.</span>
+        </h1>
+
+        <h3>{{ profile.title if profile else 'Informatics Student' }}</h3>
+        
+            <p class="description">
+            ketertarikan saya pada dunia informatika berawal dari rasa ingin tahu
+            tentang bagaimana logika,data,dan arsitektur sistem bekerja di balik layar.
+            Saat ini,saya aktif mengeksplorasi pengembangan aplikasi web,menejemen basis data,
+            serta penerapan kecerdasan buatan untuk menciptakan produk teknologi yang intuitif.
+            </p>
+
+            <a href="#about" class="btn">
+                Explore More
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="{{ url_for('static', filename='images/wirporto.jpeg') }}"
+                alt="Foto Profil Wirdan Utari">
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+
+        <p class="subtitle">GET TO KNOW ME</p>
+
+        <h2>About Me</h2>
+
+        <p>
+            Saya Wirdan Utari, mahasiswa S1 Informatika di Universitas Nahdlatul Ulama Yogyakarta.
+             Saya memiliki ketertarikan pada bidang teknologi, pemrograman, dan pengembangan website.
+              Saya senang mempelajari hal-hal baru, mencoba berbagai tantangan, serta mengembangkan kemampuan diri.
+               Saya juga memiliki sikap bertanggung jawab, mampu bekerja sama dalam tim,
+                dan selalu berusaha menyelesaikan pekerjaan dengan baik.
+        </p>
+
+    </section>
+
+<!-- EDUCATION SECTION -->
+<section class="section" id="education">
+
+    <p class="subtitle">MY BACKGROUND</p>
+
+    <h2>Education</h2>
+
+    {% if education %}
+
+        {% for item in education %}
+
+        <div class="content-card">
+            <h3>{{ item.school }}</h3>
+            <p>{{ item.major }}</p>
+            <p>{{ item.year }}</p>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Belum ada data pendidikan.</p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+<section class="section" id="skills">
+    <p class="subtitle">WHAT I CAN DO</p>
+    <h2>My Skills</h2>
+
+    {% if skills %}
+        {% for skill in skills %}
+        <div class="content-card">
+            <h3>{{ skill.name }}</h3>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Belum ada skill yang ditambahkan.</p>
+    {% endif %}
+</section>
+
+<!-- EXPERIENCE SECTION -->
+<section class="section" id="experience">
+
+    <p class="subtitle">MY JOURNEY</p>
+
+    <h2>Experience</h2>
+
+    {% if experiences %}
+
+        {% for item in experiences %}
+
+        <div class="content-card">
+            <h3>{{ item.position }}</h3>
+
+            <p>{{ item.company }}</p>
+
+            <p>{{ item.description }}</p>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Belum ada pengalaman yang ditambahkan.</p>
+
+    {% endif %}
+
+</section>
+
+    
+<!-- PROJECTS SECTION -->
+<section class="section" id="projects">
+
+    <p class="subtitle">MY WORK</p>
+
+    <h2>My Projects</h2>
+
+    {% if projects %}
+
+        {% for project in projects %}
+
+        <div class="content-card">
+
+            <h3>{{ project.name }}</h3>
+
+            <p>
+                {{ project.description }}
+            </p>
+
+            {% if project.link %}
+            <a href="{{ project.link }}" target="_blank">
+                Lihat Proyek
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Belum ada proyek yang ditambahkan.</p>
+
+    {% endif %}
+
+</section>
+
+
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact" id="contact">
+
+        <p class="subtitle">LET'S CONNECT</p>
+
+        <h2>Contact Me</h2>
+
+        <p>
+            Email: wirdanutari08@gmail.com
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Wirdan Utari.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="{{ url_for('login') }}"
+            style="color: #E9DED0; text-decoration: none;">
+                Admin Login
+            </a>
+        </p>
+
+    </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sections = document.querySelectorAll(".section");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal", "show");
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    sections.forEach((section) => {
+        section.classList.add("reveal");
+        observer.observe(section);
+    });
+
+});
+</script
+
+<!-- TOMBOL BACK TO TOP -->
+<button id="backToTop" title="Kembali ke atas">
+    ↑
+</button>
+
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";
+    }
+});
+
+backToTop.addEventListener("click", function () {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+</body>
+</html>

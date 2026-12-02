@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Profil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+
+    <h1>Kelola Profil</h1>
+
+    <form method="POST">
+
+        <label>Nama Lengkap</label>
+        <input type="text" name="name"
+               value="{{ profile.name if profile else '' }}"
+               required>
+
+        <label>Jabatan / Pekerjaan</label>
+        <input type="text" name="title"
+               value="{{ profile.title if profile else '' }}">
+
+        <label>Deskripsi Diri</label>
+        <textarea name="about">{{ profile.about if profile else '' }}</textarea>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               value="{{ profile.email if profile else '' }}">
+
+        <button type="submit">Simpan Profil</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Kembali ke Dashboard</a>
+
+</body>
+</html>

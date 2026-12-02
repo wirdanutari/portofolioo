@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Projects</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <h1>Kelola Projects</h1>
+
+    <a href="{{ url_for('dashboard') }}">
+        Kembali ke Dashboard
+    </a>
+
+    <h2>
+        {% if edit_project %}
+            Edit Proyek
+        {% else %}
+            Tambah Proyek
+        {% endif %}
+    </h2>
+
+    <form method="POST"
+          action="{% if edit_project %}{{ url_for('edit_project', id=edit_project.id) }}{% else %}{{ url_for('manage_projects') }}{% endif %}">
+
+        <input type="text"
+               name="name"
+               placeholder="Nama Proyek"
+               value="{{ edit_project.name if edit_project else '' }}"
+               required>
+
+        <textarea name="description"
+                  placeholder="Deskripsi Proyek">{{ edit_project.description if edit_project else '' }}</textarea>
+
+        <input type="url"
+               name="link"
+               placeholder="Link Proyek (opsional)"
+               value="{{ edit_project.link if edit_project else '' }}">
+
+        <button type="submit">
+            {% if edit_project %}
+                Simpan Perubahan
+            {% else %}
+                Simpan Proyek
+            {% endif %}
+        </button>
+
+        {% if edit_project %}
+            <a href="{{ url_for('manage_projects') }}">Batal</a>
+        {% endif %}
+    </form>
+
+    <hr>
+
+    <h2>Daftar Projects</h2>
+
+    {% for item in projects %}
+        <div>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+
+            {% if item.link %}
+                <a href="{{ item.link }}" target="_blank">
+                    Lihat Proyek
+                </a>
+            {% endif %}
+
+            <p>
+                <a href="{{ url_for('edit_project', id=item.id) }}">
+                    Edit
+                </a>
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('delete_project', id=item.id) }}"
+                  onsubmit="return confirm('Yakin ingin menghapus proyek ini?')">
+                <button type="submit">Hapus</button>
+            </form>
+        </div>
+        <hr>
+    {% else %}
+        <p>Belum ada proyek yang ditambahkan.</p>
+    {% endfor %}
+
+</body>
+</html>
