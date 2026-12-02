@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{{ profile.name if profile else 'Wirdan Utari' }} | Personal Portfolio</title>
-    <!-- CSS -->
+
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -25,31 +25,35 @@
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
+
+            <a href="{{ url_for('login') }}" class="admin-login">
+                Login Admin
+            </a>
         </div>
     </nav>
 
 
-   <!-- HOME SECTION -->
-<section class="hero" id="home">
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
 
-    <div class="hero-text">
+        <div class="hero-text">
 
-        <p class="subtitle">
-            WELCOME TO MY PORTOFOLIO
-        </p>
+            <p class="subtitle">
+                WELCOME TO MY PORTOFOLIO
+            </p>
 
-        <h1>
-            Hello, I'm <br>
-            <span>{{ profile.name if profile else 'Wirdan Utari' }}.</span>
-        </h1>
+            <h1>
+                Hello, I'm <br>
+                <span>{{ profile.name if profile else 'Wirdan Utari' }}.</span>
+            </h1>
 
-        <h3>{{ profile.title if profile else 'Informatics Student' }}</h3>
-        
+            <h3>{{ profile.title if profile else 'Informatics Student' }}</h3>
+
             <p class="description">
-            ketertarikan saya pada dunia informatika berawal dari rasa ingin tahu
-            tentang bagaimana logika,data,dan arsitektur sistem bekerja di balik layar.
-            Saat ini,saya aktif mengeksplorasi pengembangan aplikasi web,menejemen basis data,
-            serta penerapan kecerdasan buatan untuk menciptakan produk teknologi yang intuitif.
+                ketertarikan saya pada dunia informatika berawal dari rasa ingin tahu
+                tentang bagaimana logika,data,dan arsitektur sistem bekerja di balik layar.
+                Saat ini,saya aktif mengeksplorasi pengembangan aplikasi web,menejemen basis data,
+                serta penerapan kecerdasan buatan untuk menciptakan produk teknologi yang intuitif.
             </p>
 
             <a href="#about" class="btn">
@@ -76,125 +80,115 @@
 
         <p>
             Saya Wirdan Utari, mahasiswa S1 Informatika di Universitas Nahdlatul Ulama Yogyakarta.
-             Saya memiliki ketertarikan pada bidang teknologi, pemrograman, dan pengembangan website.
-              Saya senang mempelajari hal-hal baru, mencoba berbagai tantangan, serta mengembangkan kemampuan diri.
-               Saya juga memiliki sikap bertanggung jawab, mampu bekerja sama dalam tim,
-                dan selalu berusaha menyelesaikan pekerjaan dengan baik.
+            Saya memiliki ketertarikan pada bidang teknologi, pemrograman, dan pengembangan website.
+            Saya senang mempelajari hal-hal baru, mencoba berbagai tantangan, serta mengembangkan kemampuan diri.
+            Saya juga memiliki sikap bertanggung jawab, mampu bekerja sama dalam tim,
+            dan selalu berusaha menyelesaikan pekerjaan dengan baik.
         </p>
 
     </section>
 
-<!-- EDUCATION SECTION -->
-<section class="section" id="education">
 
-    <p class="subtitle">MY BACKGROUND</p>
+    <!-- EDUCATION SECTION -->
+    <section class="section" id="education">
 
-    <h2>Education</h2>
+        <p class="subtitle">MY BACKGROUND</p>
 
-    {% if education %}
+        <h2>Education</h2>
 
-        {% for item in education %}
+        {% if education %}
+            {% for item in education %}
 
-        <div class="content-card">
-            <h3>{{ item.school }}</h3>
-            <p>{{ item.major }}</p>
-            <p>{{ item.year }}</p>
-        </div>
+            <div class="content-card">
+                <h3>{{ item.school }}</h3>
+                <p>{{ item.major }}</p>
+                <p>{{ item.year }}</p>
+            </div>
 
-        {% endfor %}
+            {% endfor %}
+        {% else %}
+            <p>Belum ada data pendidikan.</p>
+        {% endif %}
 
-    {% else %}
-
-        <p>Belum ada data pendidikan.</p>
-
-    {% endif %}
-
-</section>
+    </section>
 
 
-<!-- SKILLS SECTION -->
-<section class="section" id="skills">
-    <p class="subtitle">WHAT I CAN DO</p>
-    <h2>My Skills</h2>
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
 
-    {% if skills %}
-        {% for skill in skills %}
-        <div class="content-card">
-            <h3>{{ skill.name }}</h3>
-        </div>
-        {% endfor %}
-    {% else %}
-        <p>Belum ada skill yang ditambahkan.</p>
-    {% endif %}
-</section>
+        <p class="subtitle">WHAT I CAN DO</p>
 
-<!-- EXPERIENCE SECTION -->
-<section class="section" id="experience">
+        <h2>My Skills</h2>
 
-    <p class="subtitle">MY JOURNEY</p>
+        {% if skills %}
+            {% for skill in skills %}
 
-    <h2>Experience</h2>
+            <div class="content-card">
+                <h3>{{ skill.name }}</h3>
+            </div>
 
-    {% if experiences %}
+            {% endfor %}
+        {% else %}
+            <p>Belum ada skill yang ditambahkan.</p>
+        {% endif %}
 
-        {% for item in experiences %}
+    </section>
 
-        <div class="content-card">
-            <h3>{{ item.position }}</h3>
 
-            <p>{{ item.company }}</p>
+    <!-- EXPERIENCE SECTION -->
+    <section class="section" id="experience">
 
-            <p>{{ item.description }}</p>
-        </div>
+        <p class="subtitle">MY JOURNEY</p>
 
-        {% endfor %}
+        <h2>Experience</h2>
 
-    {% else %}
+        {% if experiences %}
+            {% for item in experiences %}
 
-        <p>Belum ada pengalaman yang ditambahkan.</p>
+            <div class="content-card">
+                <h3>{{ item.position }}</h3>
+                <p>{{ item.company }}</p>
+                <p>{{ item.description }}</p>
+            </div>
 
-    {% endif %}
+            {% endfor %}
+        {% else %}
+            <p>Belum ada pengalaman yang ditambahkan.</p>
+        {% endif %}
 
-</section>
+    </section>
 
-    
-<!-- PROJECTS SECTION -->
-<section class="section" id="projects">
 
-    <p class="subtitle">MY WORK</p>
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
 
-    <h2>My Projects</h2>
+        <p class="subtitle">MY WORK</p>
 
-    {% if projects %}
+        <h2>My Projects</h2>
 
-        {% for project in projects %}
+        {% if projects %}
+            {% for project in projects %}
 
-        <div class="content-card">
+            <div class="content-card">
 
-            <h3>{{ project.name }}</h3>
+                <h3>{{ project.name }}</h3>
 
-            <p>
-                {{ project.description }}
-            </p>
+                <p>{{ project.description }}</p>
 
-            {% if project.link %}
-            <a href="{{ project.link }}" target="_blank">
-                Lihat Proyek
-            </a>
-            {% endif %}
+                {% if project.link %}
+                <a href="{{ project.link }}" target="_blank">
+                    Lihat Proyek
+                </a>
+                {% endif %}
 
-        </div>
+            </div>
 
-        {% endfor %}
+            {% endfor %}
+        {% else %}
+            <p>Belum ada proyek yang ditambahkan.</p>
+        {% endif %}
 
-    {% else %}
-
-        <p>Belum ada proyek yang ditambahkan.</p>
-
-    {% endif %}
-
-</section>
-
+    </section>
 
 
     <!-- CONTACT SECTION -->
@@ -219,61 +213,57 @@
             All Rights Reserved.
         </p>
 
-        <p>
-            <a href="{{ url_for('login') }}"
-            style="color: #E9DED0; text-decoration: none;">
-                Admin Login
-            </a>
-        </p>
-
     </footer>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-    const sections = document.querySelectorAll(".section");
+    <!-- ANIMATION -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("reveal", "show");
-            }
+        const sections = document.querySelectorAll(".section");
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal", "show");
+                }
+            });
+        }, {
+            threshold: 0.15
         });
-    }, {
-        threshold: 0.15
+
+        sections.forEach((section) => {
+            section.classList.add("reveal");
+            observer.observe(section);
+        });
+
+    });
+    </script>
+
+
+    <!-- TOMBOL BACK TO TOP -->
+    <button id="backToTop" title="Kembali ke atas">
+        ↑
+    </button>
+
+    <script>
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+            backToTop.style.display = "block";
+        } else {
+            backToTop.style.display = "none";
+        }
     });
 
-    sections.forEach((section) => {
-        section.classList.add("reveal");
-        observer.observe(section);
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
-
-});
-</script
-
-<!-- TOMBOL BACK TO TOP -->
-<button id="backToTop" title="Kembali ke atas">
-    ↑
-</button>
-
-<script>
-const backToTop = document.getElementById("backToTop");
-
-window.addEventListener("scroll", function () {
-    if (window.scrollY > 300) {
-        backToTop.style.display = "block";
-    } else {
-        backToTop.style.display = "none";
-    }
-});
-
-backToTop.addEventListener("click", function () {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-</script>
+    </script>
 
 </body>
 </html>
